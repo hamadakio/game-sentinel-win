@@ -1,0 +1,47 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8F3B82D1-2B4E-4A9A-9D84-49A13E7E1001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8F3B82D1-2B4E-4A9A-9D84-49A13E7E1002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameSentinel.Core", "src\GameSentinel.Core\GameSentinel.Core.csproj", "{B11D1E01-1111-4444-8888-000000000001}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameSentinel.Analysis", "src\GameSentinel.Analysis\GameSentinel.Analysis.csproj", "{B11D1E01-1111-4444-8888-000000000002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameSentinel.App", "src\GameSentinel.App\GameSentinel.App.csproj", "{B11D1E01-1111-4444-8888-000000000003}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameSentinel.Tests", "tests\GameSentinel.Tests\GameSentinel.Tests.csproj", "{B11D1E01-1111-4444-8888-000000000004}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B11D1E01-1111-4444-8888-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B11D1E01-1111-4444-8888-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B11D1E01-1111-4444-8888-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B11D1E01-1111-4444-8888-000000000001} = {8F3B82D1-2B4E-4A9A-9D84-49A13E7E1001}
+		{B11D1E01-1111-4444-8888-000000000002} = {8F3B82D1-2B4E-4A9A-9D84-49A13E7E1001}
+		{B11D1E01-1111-4444-8888-000000000003} = {8F3B82D1-2B4E-4A9A-9D84-49A13E7E1001}
+		{B11D1E01-1111-4444-8888-000000000004} = {8F3B82D1-2B4E-4A9A-9D84-49A13E7E1002}
+	EndGlobalSection
+EndGlobal

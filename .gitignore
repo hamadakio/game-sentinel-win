@@ -1,0 +1,22 @@
+# Build & IDE artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+TestResults/
+
+# Runtime telemetry, SQLite databases & generated reports
+sessions/
+reports/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# OS files
+Thumbs.db
+Desktop.ini
