@@ -19,6 +19,7 @@ public partial class MainWindow : Window
     private readonly IncidentDetector _detector = new();
     private readonly GlobalHotkeyService _hotkey = new();
     private readonly TrayIconService _tray = new();
+    private readonly System.Windows.Threading.DispatcherTimer _previewTimer = new() { Interval = TimeSpan.FromSeconds(2) };
     private DateTime _lastUiUpdate = DateTime.MinValue;
     private bool _exiting;
 
@@ -30,6 +31,7 @@ public partial class MainWindow : Window
         _coordinator.SampleCollected += OnSampleCollected;
         _coordinator.EventCaptured += OnEventCaptured;
         _coordinator.DisplayTopologyChanged += OnDisplayTopologyChanged;
+        _previewTimer.Tick += OnPreviewTimerTick;
 
         _hotkey.HotkeyPressed += (_, _) => Dispatcher.Invoke(() => MarkFreeze("Atalho global Ctrl+Shift+M"));
         _tray.RestoreRequested += (_, _) => Dispatcher.Invoke(RestoreFromTray);
@@ -58,6 +60,19 @@ public partial class MainWindow : Window
         {
             _vm.StatusText = $"Inicializado com aviso: {ex.Message}";
         }
+
+        _previewTimer.Start();
+    }
+
+    private void OnPreviewTimerTick(object? sender, EventArgs e)
+    {
+        if (_coordinator.IsRunning) return;
+        try
+        {
+            var preview = _coordinator.CollectSinglePreviewSample();
+            _vm.ApplySample(preview);
+        }
+        catch { }
     }
 
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -70,6 +85,7 @@ public partial class MainWindow : Window
             return;
         }
 
+        _previewTimer.Stop();
         _hotkey.Dispose();
         _tray.Dispose();
         _coordinator.Dispose();

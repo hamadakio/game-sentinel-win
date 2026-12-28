@@ -241,13 +241,9 @@ public sealed class MonitoringSessionCoordinator : IDisposable
     {
         var pdhSnap = _pdh.Collect(_freeSpaceCache);
         var gpu = _nvml.Sample();
-        var powerRails = _hwInfo.Read();
-        if (powerRails != null)
-        {
-            var (hotSpot, memJunction) = _hwInfo.ReadGpuExtraTemps();
-            if (hotSpot != null || memJunction != null)
-                gpu = gpu with { HotSpotTempC = hotSpot, MemoryJunctionTempC = memJunction };
-        }
+        var (powerRails, hotSpot, memJunction) = _hwInfo.ReadAll();
+        if (hotSpot != null || memJunction != null)
+            gpu = gpu with { HotSpotTempC = hotSpot, MemoryJunctionTempC = memJunction };
 
         if (pdhSnap.IsValid)
         {

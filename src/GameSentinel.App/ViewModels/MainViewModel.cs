@@ -133,7 +133,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var g = s.Gpu;
         GpuTempText = g.HotSpotTempC.HasValue
             ? $"{g.TemperatureC:F0}°C (HotSpot {g.HotSpotTempC:F0}°C)"
-            : (g.TemperatureC.HasValue ? $"{g.TemperatureC:F1} °C" : "N/A");
+            : (g.MemoryJunctionTempC.HasValue && g.TemperatureC.HasValue
+                ? $"{g.TemperatureC:F0}°C (Mem {g.MemoryJunctionTempC:F0}°C)"
+                : (g.TemperatureC.HasValue ? $"{g.TemperatureC:F1} °C" : "N/A"));
         GpuPowerText = g.PowerDrawW.HasValue ? $"{g.PowerDrawW:F1} W / {g.PowerLimitW:F0} W" : "N/A";
         GpuVramText = g.VramUsedMB.HasValue && g.VramTotalMB is > 0
             ? $"{g.VramUsedMB:F0} / {g.VramTotalMB:F0} MB ({g.VramUsedMB / g.VramTotalMB * 100:F0}%) | Shared: {g.SharedVramUsedMB ?? 0:F0} MB"
